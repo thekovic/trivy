@@ -1,6 +1,7 @@
 package language
 
 import (
+	"fmt"
 	"io"
 
 	"golang.org/x/xerrors"
@@ -52,10 +53,16 @@ func Parse(fileType types.LangType, filePath string, r io.Reader, parser Parser)
 	if err != nil {
 		return nil, xerrors.Errorf("reader error: %w", err)
 	}
+
+	fmt.Println("Parsing lock file in:", filePath)
 	parsedPkgs, parsedDependencies, err := parser.Parse(rr)
+	fmt.Println("Finished lock file in:", filePath)
+
 	if err != nil {
 		return nil, xerrors.Errorf("failed to parse %s: %w", filePath, err)
 	}
+
+	getDependencyGraphWriter().WriteDependencyGraphToJson(filePath, parsedPkgs, parsedDependencies)
 
 	// The file path of each library should be empty in case of dependency list such as lock file
 	// since they all will be the same path.

@@ -120,6 +120,8 @@ func (p *Parser) Parse(r xio.ReadSeekerAt) ([]ftypes.Package, []ftypes.Dependenc
 	rootArt := root.artifact()
 	rootArt.Relationship = ftypes.RelationshipRoot
 
+	fmt.Println("Parsing POM root node", root.filePath, "...")
+
 	return p.parseRoot(rootArt, set.New[string]())
 }
 

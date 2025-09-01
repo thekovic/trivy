@@ -369,9 +369,12 @@ func Tidy() error {
 
 // Build builds Trivy
 func Build() error {
+	fmt.Println("Building trivy...")
+
 	if updated, err := target.Dir("trivy", "pkg", "cmd"); err != nil {
 		return err
 	} else if !updated {
+		fmt.Println("No changes detected, skipping build!")
 		return nil
 	}
 
@@ -383,6 +386,9 @@ func Build() error {
 	if err != nil {
 		return err
 	}
+
+	fmt.Println("Running go build with -ldflags", ldflags)
+
 	return sh.RunWith(ENV, "go", "build", "-ldflags", ldflags, filepath.Join(wd, "cmd", "trivy"))
 }
 

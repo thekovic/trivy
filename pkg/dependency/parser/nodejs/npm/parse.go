@@ -68,13 +68,20 @@ func (p *Parser) Parse(r xio.ReadSeekerAt) ([]ftypes.Package, []ftypes.Dependenc
 
 	var pkgs []ftypes.Package
 	var deps []ftypes.Dependency
+	fmt.Print("Parsing Node.js via NPM lockfile ")
 	if lockFile.LockfileVersion == 1 {
+		fmt.Println("V1...")
 		pkgs, deps = p.parseV1(lockFile.Dependencies, make(map[string]string))
 	} else {
+		fmt.Println("V2...")
 		pkgs, deps = p.parseV2(lockFile.Packages)
 	}
 
-	return utils.UniquePackages(pkgs), uniqueDeps(deps), nil
+	var uniquePkgs = utils.UniquePackages(pkgs)
+	var uniqueDeps = uniqueDeps(deps)
+	fmt.Print("Finsihed NPM lockfile.")
+
+	return uniquePkgs, uniqueDeps, nil
 }
 
 func (p *Parser) parseV2(packages map[string]Package) ([]ftypes.Package, []ftypes.Dependency) {
